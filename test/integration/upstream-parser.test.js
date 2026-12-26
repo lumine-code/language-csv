@@ -1,3 +1,5 @@
+const { describe, beforeEach, afterEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 describe("CSV and TSV text cells", () => {
   let editor;
 
@@ -17,12 +19,11 @@ describe("CSV and TSV text cells", () => {
       editor.setText(`123abc${separator}x${separator}last\n`);
       await editor.languageMode.ready;
       const root = editor.languageMode.tree.rootNode;
-      expect(root.hasError).toBe(false);
-      expect(root.descendantsOfType("field").map((node) => node.text)).toEqual([
-        "123abc",
-        "x",
-        "last",
-      ]);
+      assert.equal(root.hasError, false);
+      assert.deepEqual(
+        root.descendantsOfType("field").map((node) => node.text),
+        ["123abc", "x", "last"],
+      );
     });
   }
 });

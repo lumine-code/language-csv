@@ -1,3 +1,5 @@
+const { describe, beforeEach, it } = require("node:test");
+const assert = require("node:assert/strict");
 const path = require("path");
 
 // The fixtures beside this file are plain samples of the two formats — the
@@ -15,12 +17,12 @@ describe("CSV and TSV sample fixtures", () => {
     ["sample.tsv", "source.tsv"],
   ]) {
     it(`parses ${file} without error`, async () => {
-      const editor = await lumine.workspace.open(path.join(__dirname, "fixtures", file));
+      const editor = await lumine.workspace.open(path.join(__dirname, "../../spec/fixtures", file));
       const languageMode = editor.getBuffer().getLanguageMode();
       await languageMode.ready;
 
-      expect(editor.getGrammar().scopeName).toBe(scopeName);
-      expect(languageMode.tree.rootNode.hasError).toBe(false);
+      assert.equal(editor.getGrammar().scopeName, scopeName);
+      assert.equal(languageMode.tree.rootNode.hasError, false);
     });
   }
 });
